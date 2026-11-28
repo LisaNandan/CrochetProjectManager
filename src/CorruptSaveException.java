@@ -1,13 +1,14 @@
-import java.nio.file.Path;
+import java.io.File;
 
 public class CorruptSaveException extends Exception {
-    private final Path backupFile;
-    public CorruptSaveException(String message, Path backupFile) {
+    private final File backupFile;
+
+    public CorruptSaveException(String message, File backupFile) {
         super(message);
         this.backupFile = backupFile;
     }
 
-    public Path getBackupFile() {
+    public File getBackupFile() {
         return backupFile;
     }
     
