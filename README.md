@@ -9,13 +9,11 @@ Crocheters typically tend to lose count of what row and stitch they are on when 
 
 ## My Future Plans
 
-- To store multiple projects.
 - Upload crochet patterns.
 - Counting stitches + stitch type.
 - Progress percentage tracker.
 - Searching and sorting projects.
 - Note edit history.
-- Create JavaFX screen.
 
 ## My Tech Stack
 - Java
