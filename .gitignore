@@ -5,9 +5,3 @@ bin/
 # OS files
 .DS_Store
 Thumbs.db
- 
-
-# JavaFX files (downloaded separately; see README)
-lib/javafx*
-lib/jfx.*
-lib/jdk.jsobject.jar
