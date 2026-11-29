@@ -9,7 +9,7 @@ public class CorruptSaveException extends Exception {
     }
 
     public File getBackupFile() {
-        return backupFile;
+        return backupFile; // Return the backup file that was created when the save file was found to be corrupt.
     }
     
     

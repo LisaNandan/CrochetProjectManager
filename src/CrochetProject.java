@@ -62,9 +62,11 @@ public class CrochetProject {
         }
     }
 
-    public boolean isValid() {
+    // HELPER METHODS
+
+    public boolean isValid() { // Check if the project is valid by going through each thing that could make it fail
         if (rowNum < 1) {
-            return false;
+            return false; 
         }
         if (!checkName(projName)) {
             return false;
@@ -81,7 +83,7 @@ public class CrochetProject {
     }
 
     private static boolean checkName(String name) {
-        return name != null && !name.trim().isEmpty();
+        return name != null && !name.trim().isEmpty(); // Project name should not be null or empty, as a project without a name would be meaningless.
     }
     @Override 
     public String toString() {
