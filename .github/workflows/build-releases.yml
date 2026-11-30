@@ -3,7 +3,7 @@ name: Build Cross-Platform Releases
 on:
   push:
     tags:
-      - 'v*' # Triggers automatically whenever you push a version tag like v1.0.0
+      - 'v*'
 
 permissions:
   contents: write
@@ -11,19 +11,23 @@ permissions:
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
         include:
           - os: windows-latest
             platform: win
-            javafx_url: https://gluonhq.com
+            javafx_url: https://download.oracle.com/java/27/latest/javafx-27_windows-x64_bin-sdk.zip
+            archive_ext: zip
             artifact_name: Crochet-Project-Manager-Windows.zip
           - os: macos-latest
             platform: mac
-            javafx_url: https://gluonhq.com
+            javafx_url: https://download.oracle.com/java/27/latest/javafx-27_macos-aarch64_bin-sdk.tar.gz
+            archive_ext: tar.gz
             artifact_name: Crochet-Project-Manager-macOS.zip
           - os: ubuntu-latest
             platform: linux
-            javafx_url: https://gluonhq.com
+            javafx_url: https://download.oracle.com/java/27/latest/javafx-27_linux-x64_bin-sdk.tar.gz
+            archive_ext: tar.gz
             artifact_name: Crochet-Project-Manager-Linux.zip
 
     runs-on: ${{ matrix.os }}
@@ -38,29 +42,29 @@ jobs:
           java-version: '25'
           distribution: 'temurin'
 
-      - name: Download JavaFX 27.0.1.1 SDK for ${{ matrix.platform }}
+      - name: Download JavaFX 27 SDK for ${{ matrix.platform }}
         shell: bash
         run: |
-          curl -L "${{ matrix.javafx_url }}" -o javafx-sdk.zip
-          unzip -q javafx-sdk.zip
+          if [ "${{ matrix.archive_ext }}" == "zip" ]; then
+            curl -fL "${{ matrix.javafx_url }}" -o javafx-sdk.zip
+            unzip -q javafx-sdk.zip
+          else
+            curl -fL "${{ matrix.javafx_url }}" -o javafx-sdk.tar.gz
+            tar -xzf javafx-sdk.tar.gz
+          fi
           mv javafx-sdk-* javafx-sdk
 
       - name: Compile Java files and create JAR
         shell: bash
         run: |
           mkdir -p out input
-          # Copy non-java resources (like CSS or images) if any exist in src
-          find src -type f ! -name "*.java" -exec cp --parents {} out/ \; 2>/dev/null || true
-          # Find all .java files and compile them using Gson from lib/ and the downloaded JavaFX SDK
           find src -name "*.java" > sources.txt
           javac --module-path javafx-sdk/lib --add-modules javafx.controls,javafx.fxml -cp "lib/*" -d out @sources.txt
-          # Package compiled classes into a JAR
           jar --create --file input/CrochetProjectManager.jar --main-class Launcher -C out .
 
       - name: Package native app with jpackage
         shell: bash
         run: |
-          # Include Gson (and any non-JavaFX jars from lib/) in the jpackage input folder
           find lib -name "*.jar" ! -name "javafx*" ! -name "junit*" -exec cp {} input/ \;
           
           jpackage --input input \
