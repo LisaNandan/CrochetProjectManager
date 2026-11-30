@@ -241,8 +241,7 @@ public class CrochetApp extends Application {
     }
 
     private String getFilePathFor(CrochetProject project) {
-        // Turn project name into a safe filename inside saves
-        String safeName = project.getName().replaceAll("[^a-zA-Z0-9_-]", "_"); // Convert the project name into a filesystem-safe filename
+        String safeName = project.getName().replaceAll("[^a-zA-Z0-9_-]", "_"); // Turn project name into a safe filename inside saves
         return SAVES_DIR + File.separator + safeName + ".json";
     }
 
@@ -278,11 +277,9 @@ public class CrochetApp extends Application {
 
             Button deleteButton = new Button("✕");
 
-            deleteButton.setStyle("-fx-background-color: transparent;" + "-fx-text-fill: #f38ba8;");
-
+            deleteButton.setStyle("-fx-background-color: transparent;" + "-fx-text-fill: #f38ba8;" + "-fx-font-weight: bold;");
             deleteButton.setOnAction(e -> {
-                boolean confirmed = confirmDelete("Delete Project", "Delete \"" + project.getName() + "\"?","This project will be permanently deleted."
-                );
+                boolean confirmed = confirmDelete("Delete Project", "Delete \"" + project.getName() + "\"?","This project will be permanently deleted.");
 
                 if (confirmed) { // Remove the project's save file and sidebar entry.
                     new File(getFilePathFor(project)).delete();
