@@ -33,26 +33,40 @@ The app has a JavaFX screen on top of a small set of Java classes. The screen ne
 
 ## Setup
 
+### Option 1: Download & Run on Windows (Recommended)
+
+No Java installation or code editor required—the Java runtime and JavaFX libraries are bundled in the release.
+
+1. Go to the [**Releases**](https://github.com/LisaNandan/CrochetProjectManager/releases/tag/v1.0.0) page on the right sidebar of this repository.
+2. Download **`Crochet Project Manager.zip`** from the latest release.
+3. Right-click the downloaded `.zip` file and select **Extract All...**
+4. Open the extracted folder and double-click **`Crochet Project Manager.exe`** to launch the app.
+   > *Note: On first launch, Windows Defender SmartScreen may show a warning because the app is unsigned. Click **More info** → **Run anyway**.*
+
+Your projects are saved automatically in a `saves` folder created inside the same directory as `Crochet Project Manager.exe`.
+
+---
+
+### Option 2: Run from Source (Developers / macOS & Linux)
+
 1. **Get the code.** Run `git clone https://github.com/LisaNandan/CrochetProjectManager`, or click **Code → Download ZIP** on GitHub and unzip it. The source files are in `src`, the tests are in `tests`, and Gson, JUnit, and JavaFX are in `lib`.
-2. **Install Java 25** from [oracle.com/java/technologies/downloads](https://www.oracle.com/java/technologies/downloads/#java25). Check it with `java -version`.
-3. **Nothing else to download.** JavaFX, Gson, and JUnit are already in the `lib` folder.
-
-   > The included JavaFX files are for **Windows**. On macOS or Linux, download the JavaFX SDK for your system from [gluonhq.com/products/javafx](https://gluonhq.com/products/javafx/) (this project used **27.0.1.1**) and replace the JavaFX files in `lib` with the files from the SDK's `lib` folder.
-   > When downloading, fix the following line in launch.json :
-         
-         "vmArgs": "--module-path \"C:/Users/lisan/Downloads/javafx-sdk-27.0.1.1/lib\" --add-modules javafx.controls,javafx.fxml --enable-native-access=javafx.graphics"
-   > Replace **C:/Users/lisan/Downloads/javafx-sdk-27.0.1.1/lib** with the path to your own **javafx-sdk-.../lib** folder
-
+2. **Install Java 25** from [oracle.com/java/technologies/downloads](https://www.oracle.com/java/technologies/downloads/#java25). Verify your installation with `java -version`.
+3. **Configure JavaFX (if needed).** JavaFX, Gson, and JUnit are already included in the `lib` folder for **Windows**.
+   * On **macOS or Linux**, download the JavaFX SDK (version **27.0.1.1**) for your OS from [gluonhq.com/products/javafx](https://gluonhq.com/products/javafx/) and replace the JavaFX files in `lib` with the files from your downloaded SDK's `lib` folder.
+   * Update the `--module-path` in `.vscode/launch.json` to match your local JavaFX SDK `lib` folder path:
+     ```json
+     "vmArgs": "--module-path \"C:/path/to/your/javafx-sdk-27.0.1.1/lib\" --add-modules javafx.controls,javafx.fxml --enable-native-access=javafx.graphics"
+     ```
 4. **Run the app in VS Code.**
    1. Install the *Extension Pack for Java* in VS Code, then open the project folder.
-   2. Open `src/CrochetApp.java` and click **Run** above `main`.
+   2. Open `src/CrochetApp.java` (or `src/Launcher.java`) and click **Run** above `main`.
+   
+### Running the Tests
 
-Your projects are saved in a `saves` folder, created in the folder you run the app from the first time you run it.
+In VS Code, click the **Testing** icon (the flask) in the left sidebar and click **Run All Tests**. A green check beside every test means all 31 tests covering `Note`, `CrochetProject`, and `ProjectStorage` passed.
 
-### Running the tests
+> *Note: Move `NoteTest.java`, `CrochetProjectTest.java`, and `ProjectStorageTest.java` from `tests/` into `src/` before running.*
 
-In VS Code, click the **Testing** icon (the flask) in the left sidebar and click **Run All Tests**. A green check beside every test means they passed. The project has 31 tests covering `Note`, `CrochetProject`, and `ProjectStorage` (saving, loading, and damaged files). 
-***Make sure to move NoteTest, CrochetProjectTest, and ProjectStorageTest out of `tests` into `src` before running.***
 
 ## Example Run
 
