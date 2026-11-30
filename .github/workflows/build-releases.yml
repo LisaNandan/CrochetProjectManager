@@ -81,6 +81,12 @@ jobs:
         shell: bash
         run: |
           cp javafx-sdk/bin/*.dll "Crochet Project Manager/runtime/bin/"
+      
+      - name: Ad-hoc sign macOS app bundle
+        if: matrix.platform == 'mac'
+        shell: bash
+        run: |
+          codesign --force --deep --sign - "Crochet Project Manager.app"
 
       - name: Zip packaged application (macOS & Linux)
         if: matrix.platform != 'win'
