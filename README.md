@@ -33,33 +33,41 @@ The app has a JavaFX screen on top of a small set of Java classes. The screen ne
 
 ## Setup
 
-### Option 1: Download & Run on Windows (Recommended)
+## Setup
 
-No Java installation or code editor required—the Java runtime and JavaFX libraries are bundled in the release.
+### Option 1: Download & Run (Windows, macOS & Linux)
 
-1. Go to the [**Releases**](https://github.com/LisaNandan/CrochetProjectManager/releases/tag/v1.0.0) page on the right sidebar of this repository.
-2. Download **`Crochet Project Manager.zip`** from the latest release.
-3. Right-click the downloaded `.zip` file and select **Extract All...**
-4. Open the extracted folder and double-click **`Crochet Project Manager.exe`** to launch the app.
-   > *Note: On first launch, Windows Defender SmartScreen may show a warning because the app is unsigned. Click **More info** → **Run anyway**.*
+No Java installation or code editor required—the Java runtime and JavaFX libraries are bundled in each download.
 
-Your projects are saved automatically in a `saves` folder created inside the same directory as `Crochet Project Manager.exe`.
+1. Go to the [**Releases**](https://github.com/LisaNandan/CrochetProjectManager/releases/tag/v1.0.4) page on the right sidebar of this repository.
+2. Download the `.zip` file for your operating system:
+   * **Windows:** `Crochet-Project-Manager-Windows.zip`
+   * **macOS (Apple Silicon):** `Crochet-Project-Manager-macOS.zip`
+   * **Linux:** `Crochet-Project-Manager-Linux.zip`
+3. Extract the `.zip` file and launch the app:
+   * **Windows:** Open the extracted folder and double-click **`Crochet Project Manager.exe`**. *(If Windows Defender SmartScreen appears on first launch, click **More info** → **Run anyway**.)*
+   * **macOS:** Double-click **`Crochet Project Manager.app`**. *(If macOS blocks it because it is unsigned, right-click the app → **Open**, or go to **System Settings → Privacy & Security → Open Anyway**.)*
+   * **Linux:** Open the extracted folder and run `./bin/Crochet\ Project\ Manager` in your terminal.
+
+Your projects are saved automatically in a `saves` folder created in the directory you run the app from.
 
 ---
 
-### Option 2: Run from Source (Developers / macOS & Linux)
+### Option 2: Run from Source (Developers)
 
-1. **Get the code.** Run `git clone https://github.com/LisaNandan/CrochetProjectManager`, or click **Code → Download ZIP** on GitHub and unzip it. The source files are in `src`, the tests are in `tests`, and Gson, JUnit, and JavaFX are in `lib`.
-2. **Install Java 25** from [oracle.com/java/technologies/downloads](https://www.oracle.com/java/technologies/downloads/#java25). Verify your installation with `java -version`.
+1. **Get the code.** Run `git clone https://github.com`, or click **Code → Download ZIP** on GitHub and unzip it. The source files are in `src`, the tests are in `tests`, and Gson, JUnit, and JavaFX are in `lib`.
+2. **Install Java 25** from [://oracle.com](https://www.://oracle.com/#java25). Verify your installation with `java -version`.
 3. **Configure JavaFX (if needed).** JavaFX, Gson, and JUnit are already included in the `lib` folder for **Windows**.
-   * On **macOS or Linux**, download the JavaFX SDK (version **27.0.1.1**) for your OS from [gluonhq.com/products/javafx](https://gluonhq.com/products/javafx/) and replace the JavaFX files in `lib` with the files from your downloaded SDK's `lib` folder.
+   * On **macOS or Linux**, download the JavaFX SDK (version **27.0.1.1**) for your OS from [://gluonhq.com](https://://gluonhq.com/) and replace the JavaFX files in `lib` with the files from your downloaded SDK's `lib` folder.
    * Update the `--module-path` in `.vscode/launch.json` to match your local JavaFX SDK `lib` folder path:
      ```json
      "vmArgs": "--module-path \"C:/path/to/your/javafx-sdk-27.0.1.1/lib\" --add-modules javafx.controls,javafx.fxml --enable-native-access=javafx.graphics"
      ```
 4. **Run the app in VS Code.**
    1. Install the *Extension Pack for Java* in VS Code, then open the project folder.
-   2. Open `src/CrochetApp.java` (or `src/Launcher.java`) and click **Run** above `main`.
+   2. Open `src/Launcher.java` (or `src/CrochetApp.java`) and click **Run** above `main`.
+
+
    
 ### Running the Tests
 
