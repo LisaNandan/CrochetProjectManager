@@ -1,38 +1,118 @@
-## My Goal:
-Crocheters typically tend to lose count of what row and stitch they are on when they work on large projects. Using paper or basic counters to keep track can also be very inconvenient, especially when they are working on more than one project at a time. This program is meant to help crocheters keep track of rows and manage projects all in one place. 
+# Crochet Project Manager
 
-## The MVP Scope
-- Create a crochet project.
-- Track and update row number.
-- Save project progress in a file.
-- View and edit project notes/progress.
+A desktop app that helps crocheters keep track of what row they're on and keep notes for each of their projects, all in one place.
 
-## My Future Plans
+## The Problem
 
-- Upload crochet patterns.
-- Counting stitches + stitch type.
-- Progress percentage tracker.
-- Searching and sorting projects.
-- Note edit history.
+Crocheters tend to lose count of which row and stitch they're on when they work on large projects. Paper and basic counters are inconvenient, especially when someone is working on more than one project at a time. This app keeps every project's current row and notes together, saves them to files on the computer, and loads them back the next time the app opens.
 
-## My Tech Stack
-- Java
-- JavaFX
-- Gson
-- Java File I/O
+## How It Works
 
-## Status
+The app has a JavaFX screen on top of a small set of Java classes. The screen never touches files directly: it asks `CrochetProject` to change, and asks `ProjectStorage` to save and load.
 
-- Done: project and note logic with tests, saving and loading with damaged-file protection, and a JavaFX screen with multiple projects
-- Not done: editing a note's text, stitch counting, patterns, progress percentage, search and sort, note edit history
+![System diagram](Flowchart.png)
+
+| Class | What it does |
+|---|---|
+| `CrochetApp` | The JavaFX screen: a sidebar of projects, the current row with **-** and **+** buttons, and the notes list. |
+| `CrochetProject` | Holds a project's name, current row, and notes. The name can't be blank and the row never goes below 1. |
+| `Note` | One note: its text, the row it was written on, and when it was created. |
+| `ProjectStorage` | Saves a project to a JSON file and loads it back. It writes to a temporary file first so a crash can't ruin the old save, and it checks loaded data against the same rules. If a file is damaged, it renames it to `<name>.json.corrupt-<number>` so nothing is lost. |
+| `InstantAdapter` | Teaches Gson to save dates as readable, exact text like `2026-11-29T15:20:11.123456700Z`. |
+| `CorruptSaveException` | Raised when a save file exists but can't be trusted. |
+
+**Data flow.** When the app starts, `CrochetApp` loads every `.json` file in the `saves` folder through `ProjectStorage`. When you press **Save Project**, `ProjectStorage` turns the project into JSON with Gson and writes it to `saves/<project name>.json`.
+
+## Tech Stack
+
+- **Language:** Java 25
+- **Screen:** JavaFX 27.0.1.1 (included in the `lib` folder; the included files are the Windows build)
+- **Libraries:** Gson 2.15.0 (JSON), JUnit 5 via the console launcher 1.14.4 (tests)
+- **Data storage:** plain-text JSON files in the `saves` folder, one per project, read and written with Java file I/O
+- **Tools:** VS Code with the Java extensions, Git and GitHub
 
 ## Setup
 
-1. **Get the code:** Click **Code → Download ZIP** and unzip it. The source files are in `src`, the tests are in `tests`, and the libraries are in `lib`.
-2. **Install Java 25.** This project was built and run with [Java 25](https://www.oracle.com/java/technologies/downloads/#java25).
-4. There is a folder containing JavaFX libraries.  Please make sure the launch.json file points to somewhere on your machine and add a reference to JavaFX libraries in the project. Change the following line.
-   --> "vmArgs": "--module-path \"C:/Users/lisan/Downloads/javafx-sdk-27.0.1.1/lib\" --add-modules javafx.controls,javafx.fxml --enable-native-access=javafx.graphics"
+1. **Get the code.** Run `git clone https://github.com/LisaNandan/CrochetProjectManager`, or click **Code → Download ZIP** on GitHub and unzip it. The source files are in `src`, the tests are in `tests`, and Gson, JUnit, and JavaFX are in `lib`.
+2. **Install Java 25** from [oracle.com/java/technologies/downloads](https://www.oracle.com/java/technologies/downloads/#java25). Check it with `java -version`.
+3. **Nothing else to download.** JavaFX, Gson, and JUnit are already in the `lib` folder.
 
-5. **Run the app by opening the folder in VS Code with the Java extensions installed and run `CrochetApp`**
+   > The included JavaFX files are for **Windows**. On macOS or Linux, download the JavaFX SDK for your system from [gluonhq.com/products/javafx](https://gluonhq.com/products/javafx/) (this project used **27.0.1.1**) and replace the JavaFX files in `lib` with the files from the SDK's `lib` folder.
+   > When downloading, fix the following line in launch.json :
+         
+         "vmArgs": "--module-path \"C:/Users/lisan/Downloads/javafx-sdk-27.0.1.1/lib\" --add-modules javafx.controls,javafx.fxml --enable-native-access=javafx.graphics"
+   > Replace **C:/Users/lisan/Downloads/javafx-sdk-27.0.1.1/lib** with the path to your own **javafx-sdk-.../lib** folder
 
-Your projects are saved in a `saves` folder, which is created the first time you run the app.
+4. **Run the app in VS Code.**
+   1. Install the *Extension Pack for Java* in VS Code, then open the project folder.
+   2. Open `src/CrochetApp.java` and click **Run** above `main`.
+
+Your projects are saved in a `saves` folder, created in the folder you run the app from the first time you run it.
+
+### Running the tests
+
+In VS Code, click the **Testing** icon (the flask) in the left sidebar and click **Run All Tests**. A green check beside every test means they passed. The project has 31 tests covering `Note`, `CrochetProject`, and `ProjectStorage` (saving, loading, and damaged files). 
+***Make sure to move NoteTest, CrochetProjectTest, and ProjectStorageTest out of `tests` into `src` before running.***
+
+## Example Run
+
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/4bc4ac51-c380-4947-b443-05b56bf39960" />
+
+| You do | You see |
+|---|---|
+| Click **+ Add Project** and type `Blue Blanket` | `Blue Blanket (Row 1)` appears in the sidebar, and the file `saves/Blue_Blanket.json` is created |
+| Click **+** three times | The header reads `Row: 4`, and the sidebar reads `Blue Blanket (Row 4)` |
+| Click **-** while on row 1 | Nothing changes: the row never goes below 1 |
+| Click **+ Add Note** and type `Switched to the 5mm hook` | A note card appears: `Row 4 • <date> at <time>` |
+| Click **Save Project** | The status reads `Saved!` |
+| Close the app and open it again | `Blue Blanket` is back in the sidebar at row 4, with its note |
+
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/e5ceac46-35ad-436b-9a8f-4233822bf697" />
+
+The saved file `saves/Blue_Blanket.json` looks like this:
+
+```json
+{
+  "rowNum": 4,
+  "projName": "Blue Blanket",
+  "notes": [
+    {
+      "rowNum": 4,
+      "content": "Switched to the 5mm hook",
+      "createdAt": "2026-11-29T15:20:11.123456700Z"
+    }
+  ]
+}
+```
+
+**If a save file is damaged** (for example, someone edits `"rowNum": 4` to `-3`), the app shows an error pop-up like this and keeps a copy of the file:
+
+```
+Corrupt Save File
+The save file has missing or invalid data. A copy was kept at saves\Blue_Blanket.json.corrupt-1795754832659.
+```
+
+## Roadmap
+
+- [x] Scoped the project with an Eisenhower matrix and a system diagram
+- [x] `Note` class (row, text, time created) with validation
+- [x] `CrochetProject` class (name rule, row never below 1, list of notes)
+- [x] JUnit tests for `Note` and `CrochetProject`
+- [x] Gson adapter so dates are saved as readable, exact text
+- [x] `ProjectStorage`: safe saving, loading, checking loaded data, keeping damaged files
+- [x] JUnit tests for `ProjectStorage` using temporary folders
+- [x] Set up JavaFX
+- [x] JavaFX screen: project sidebar, row buttons, add and delete notes, add and delete projects with confirmation, manual save
+- [x] Multiple projects (one JSON file per project)
+- [ ] Edit a note's text from the screen
+- [ ] Stop two projects from sharing one save file (duplicate or similar names)
+- [ ] Warn about or automatically save unsaved changes
+- [ ] Upload crochet patterns
+- [ ] Count stitches and record stitch type
+- [ ] Progress percentage tracker
+- [ ] Search and sort projects
+- [ ] Note edit history
+
+## Demo
+
+[Watch the video walkthrough](https://youtu.be/P6dC3VtRKDE?is=N5c4G5CtM5yT3ZLZ)
