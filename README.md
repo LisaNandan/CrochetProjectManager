@@ -37,25 +37,30 @@ The app has a JavaFX screen on top of a small set of Java classes. The screen ne
 
 No code editor required—each release includes a bundled Java + JavaFX runtime.
 
-Windows: 
-1. Go to the [**Releases**](https://github.com/LisaNandan/CrochetProjectManager/releases/tag/v1.0.0) page on the right sidebar of this repository.
-2. Download the `.zip` file.
-3. Open the extracted folder and double-click **`Crochet Project Manager`**.
+#### Windows
 
-Linux && macOS
-1. Go to the [**Releases**](https://github.com/LisaNandan/CrochetProjectManager/releases/tag/v1.1.5) page on the right sidebar of this repository.
+1. Go to the [**Releases**](https://github.com/LisaNandan/CrochetProjectManager/releases/tag/v1.0.0) page on the right sidebar of this repository and open **`v1.0.0`** (or the latest release).
+2. Download the Windows `.zip` file and extract it.
+3. Open the extracted folder and double-click **`Crochet Project Manager.exe`**.
+
+#### macOS & Linux
+
+1. Go to the [**Releases**](https://github.com/LisaNandan/CrochetProjectManager/releases/tag/v1.1.6) page on the right sidebar of this repository and open the latest release.
 2. Download the `.zip` file for your operating system:
-   * **macOS (Apple Silicon):** `Crochet-Project-Manager-macOS.zip`
+   * **macOS (Apple Silicon — M1/M2/M3/M4):** `Crochet-Project-Manager-macOS-AppleSilicon.zip`
+   * **macOS (Intel):** `Crochet-Project-Manager-macOS-Intel.zip`
    * **Linux:** `Crochet-Project-Manager-Linux.zip`
 3. Extract the `.zip` file and launch the app:
-   * **macOS:** Drag **`Crochet Project Manager.app`** into your **Applications** folder, open **Terminal**, and run:
+   * **macOS:** Drag **`Crochet Project Manager.app`** into your **Applications** folder, open **Terminal**, and run these three commands to clear macOS's download quarantine flag and sign the app locally:
      ```bash
-     sudo chmod -R u+rwX /Applications/"Crochet Project Manager.app" && sudo xattr -cr /Applications/"Crochet Project Manager.app"
+     sudo xattr -rd com.apple.quarantine /Applications/"Crochet Project Manager.app"
+     sudo chmod -R 755 /Applications/"Crochet Project Manager.app"
+     codesign --force --deep --sign - /Applications/"Crochet Project Manager.app"
      ```
-     Then double-click **`Crochet Project Manager.app`** to launch. *(Clears macOS's download quarantine flag for unsigned apps.)*
+     Then double-click **`Crochet Project Manager.app`** in your Applications folder to launch.
    * **Linux:** Open the extracted folder and run `./bin/Crochet\ Project\ Manager` in your terminal.
 
-Your projects are saved automatically in a `saves` folder created inside the directory you run the app from.
+> **Where projects are saved:** Your projects are saved automatically as `.json` files in a `CrochetProjectManager/saves` folder inside your user home directory (`C:\Users\<you>\CrochetProjectManager\saves` on Windows, or `~/CrochetProjectManager/saves` on macOS and Linux).
 
 
 ---
