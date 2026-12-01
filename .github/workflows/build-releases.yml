@@ -47,6 +47,7 @@ jobs:
           jar --create --file input/CrochetProjectManager.jar --main-class Launcher -C out .
           find lib -name "*.jar" ! -name "javafx*" ! -name "junit*" -exec cp {} input/ \;
 
+      
       - name: Package Windows bundle (Smart App Control compatible)
         if: matrix.platform == 'win'
         shell: pwsh
@@ -55,8 +56,12 @@ jobs:
           Copy-Item "input\*.jar" "Crochet Project Manager\app\"
           Copy-Item -Recurse "$env:JAVA_HOME" "Crochet Project Manager\jdk"
           
-          $batContent = '@echo off' + "`r`n" + 'cd /d "%~dp0"' + "`r`n" + 'start "" "%~dp0jdk\bin\javaw.exe" --enable-native-access=javafx.graphics -cp "%~dp0app\*" Launcher'
-          Set-Content -Path "Crochet Project Manager\Run Crochet Project Manager.bat" -Value $batContent
+          $WshShell = New-Object -comObject WScript.Shell
+          $Shortcut = $WshShell.CreateShortcut("$PWD\Crochet Project Manager\Crochet Project Manager.lnk")
+          $Shortcut.TargetPath = "%COMSPEC%"
+          $Shortcut.Arguments = '/c start "" "jdk\bin\javaw.exe" --enable-native-access=javafx.graphics -cp "app\*" Launcher'
+          $Shortcut.WindowStyle = 7
+          $Shortcut.Save()
 
       - name: Package native app with jpackage (macOS & Linux)
         if: matrix.platform != 'win'
