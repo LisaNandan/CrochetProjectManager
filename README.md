@@ -30,9 +30,7 @@ The app has a JavaFX screen on top of a small set of Java classes. The screen ne
 - **Libraries:** Gson 2.15.0 (JSON), JUnit 5 via the console launcher 1.14.4 (tests)
 - **Data storage:** plain-text JSON files in the `saves` folder, one per project, read and written with Java file I/O
 - **Tools:** VS Code with the Java extensions, Git and GitHub
-
-## Setup
-
+  
 ## Setup
 
 ### Option 1: Download & Run (Windows, macOS & Linux)
