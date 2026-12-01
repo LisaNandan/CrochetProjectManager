@@ -43,9 +43,12 @@ jobs:
         shell: bash
         run: |
           mkdir -p javafx-sdk/lib
+          CLASSIFIER=$(echo "${{ matrix.jfx_classifier }}" | tr -d '\r')
           for MOD in javafx-base javafx-graphics javafx-controls javafx-fxml; do
-            curl -fL "https://maven.org{MOD}/27.0.1.1/${MOD}-27.0.1.1-${{ matrix.jfx_classifier }}.jar" -o "javafx-sdk/lib/${MOD}-27.0.1.1-${{ matrix.jfx_classifier }}.jar"
+            URL=$(echo "https://maven.org{MOD}/27.0.1.1/${MOD}-27.0.1.1-${CLASSIFIER}.jar" | tr -d '\r')
+            curl -fL "$URL" -o "javafx-sdk/lib/${MOD}-27.0.1.1-${CLASSIFIER}.jar"
           done
+
 
       - name: Compile Java files and create JAR
         shell: bash
