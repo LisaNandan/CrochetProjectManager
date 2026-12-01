@@ -16,18 +16,15 @@ jobs:
         include:
           - os: windows-latest
             platform: win
-            javafx_url: https://oracle.com
-            archive_ext: zip
+            jfx_classifier: win
             artifact_name: Crochet-Project-Manager-Windows.zip
           - os: macos-latest
             platform: mac
-            javafx_url: https://oracle.com
-            archive_ext: tar.gz
+            jfx_classifier: mac-aarch64
             artifact_name: Crochet-Project-Manager-macOS.zip
           - os: ubuntu-latest
             platform: linux
-            javafx_url: https://oracle.com
-            archive_ext: tar.gz
+            jfx_classifier: linux
             artifact_name: Crochet-Project-Manager-Linux.zip
 
     runs-on: ${{ matrix.os }}
@@ -42,17 +39,16 @@ jobs:
           java-version: '25'
           distribution: 'temurin'
 
-      - name: Download JavaFX 27 SDK for ${{ matrix.platform }}
+      - name: Download JavaFX 27.0.1.1 modules from Maven Central
         shell: bash
         run: |
-          if [ "${{ matrix.archive_ext }}" == "zip" ]; then
-            curl -fL "${{ matrix.javafx_url }}" -o javafx-sdk.zip
-            unzip -q javafx-sdk.zip
-          else
-            curl -fL "${{ matrix.javafx_url }}" -o javafx-sdk.tar.gz
-            tar -xzf javafx-sdk.tar.gz
-          fi
-          mv javafx-sdk-* javafx-sdk
+          mkdir -p javafx-sdk/lib
+          JFX_VER="27.0.1.1"
+          CLASSIFIER="${{ matrix.jfx_classifier }}"
+          for MOD in javafx-base javafx-graphics javafx-controls javafx-fxml; do
+            curl -fL "https://maven.org{MOD}/${JFX_VER}/${MOD}-${JFX_VER}-${CLASSIFIER}.jar" \
+              -o "javafx-sdk/lib/${MOD}-${JFX_VER}-${CLASSIFIER}.jar"
+          done
 
       - name: Compile Java files and create JAR
         shell: bash
