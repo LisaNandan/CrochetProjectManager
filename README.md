@@ -6,31 +6,6 @@ A desktop app that helps crocheters keep track of what row they're on and keep n
 
 Crocheters tend to lose count of which row and stitch they're on when they work on large projects. Paper and basic counters are inconvenient, especially when someone is working on more than one project at a time. This app keeps every project's current row and notes together, saves them to files on the computer, and loads them back the next time the app opens.
 
-## How It Works
-
-The app has a JavaFX screen on top of a small set of Java classes. The screen never touches files directly: it asks `CrochetProject` to change, and asks `ProjectStorage` to save and load.
-
-![System diagram](Flowchart.png)
-
-| Class | What it does |
-|---|---|
-| `CrochetApp` | The JavaFX screen: a sidebar of projects, the current row with **-** and **+** buttons, and the notes list. |
-| `CrochetProject` | Holds a project's name, current row, and notes. The name can't be blank and the row never goes below 1. |
-| `Note` | One note: its text, the row it was written on, and when it was created. |
-| `ProjectStorage` | Saves a project to a JSON file and loads it back. It writes to a temporary file first so a crash can't ruin the old save, and it checks loaded data against the same rules. If a file is damaged, it renames it to `<name>.json.corrupt-<number>` so nothing is lost. |
-| `InstantAdapter` | Teaches Gson to save dates as readable, exact text like `2026-11-29T15:20:11.123456700Z`. |
-| `CorruptSaveException` | Raised when a save file exists but can't be trusted. |
-
-**Data flow.** When the app starts, `CrochetApp` loads every `.json` file in the `saves` folder through `ProjectStorage`. When you press **Save Project**, `ProjectStorage` turns the project into JSON with Gson and writes it to `saves/<project name>.json`.
-
-## Tech Stack
-
-- **Language:** Java 25
-- **Screen:** JavaFX 27.0.1.1 (included in the `lib` folder; the included files are the Windows build)
-- **Libraries:** Gson 2.15.0 (JSON), JUnit 5 via the console launcher 1.14.4 (tests)
-- **Data storage:** plain-text JSON files in the `saves` folder, one per project, read and written with Java file I/O
-- **Tools:** VS Code with the Java extensions, Git and GitHub
-  
 ## Setup
 
 ### Option 1: Download & Run (Windows, macOS & Linux)
@@ -79,14 +54,22 @@ No code editor required—each release includes a bundled Java + JavaFX runtime.
    1. Install the *Extension Pack for Java* in VS Code, then open the project folder.
    2. Open `src/Launcher.java` (or `src/CrochetApp.java`) and click **Run**.
 
+## How It Works
 
-   
-### Running the Tests
+The app has a JavaFX screen on top of a small set of Java classes. The screen never touches files directly: it asks `CrochetProject` to change, and asks `ProjectStorage` to save and load.
 
-In VS Code, click the **Testing** icon (the flask) in the left sidebar and click **Run All Tests**. A green check beside every test means all 31 tests covering `Note`, `CrochetProject`, and `ProjectStorage` passed.
+![System diagram](Flowchart.png)
 
-> *Note: Move `NoteTest.java`, `CrochetProjectTest.java`, and `ProjectStorageTest.java` from `tests/` into `src/` before running.*
+| Class | What it does |
+|---|---|
+| `CrochetApp` | The JavaFX screen: a sidebar of projects, the current row with **-** and **+** buttons, and the notes list. |
+| `CrochetProject` | Holds a project's name, current row, and notes. The name can't be blank and the row never goes below 1. |
+| `Note` | One note: its text, the row it was written on, and when it was created. |
+| `ProjectStorage` | Saves a project to a JSON file and loads it back. It writes to a temporary file first so a crash can't ruin the old save, and it checks loaded data against the same rules. If a file is damaged, it renames it to `<name>.json.corrupt-<number>` so nothing is lost. |
+| `InstantAdapter` | Teaches Gson to save dates as readable, exact text like `2026-11-29T15:20:11.123456700Z`. |
+| `CorruptSaveException` | Raised when a save file exists but can't be trusted. |
 
+**Data flow.** When the app starts, `CrochetApp` loads every `.json` file in the `saves` folder through `ProjectStorage`. When you press **Save Project**, `ProjectStorage` turns the project into JSON with Gson and writes it to `saves/<project name>.json`.
 
 ## Example Run
 
@@ -138,6 +121,7 @@ The save file has missing or invalid data. A copy was kept at saves\Blue_Blanket
 - [x] Set up JavaFX
 - [x] JavaFX screen: project sidebar, row buttons, add and delete notes, add and delete projects with confirmation, manual save
 - [x] Multiple projects (one JSON file per project)
+- [x] Cross-platform desktop releases (Windows, macOS, and Linux)
 - [ ] Edit a note's text from the screen
 - [ ] Stop two projects from sharing one save file (duplicate or similar names)
 - [ ] Warn about or automatically save unsaved changes
@@ -150,3 +134,12 @@ The save file has missing or invalid data. A copy was kept at saves\Blue_Blanket
 ## Demo
 
 [Watch the video walkthrough](https://youtu.be/P6dC3VtRKDE?is=N5c4G5CtM5yT3ZLZ)
+
+## Tech Stack
+
+- **Language:** Java 25
+- **Screen:** JavaFX 27.0.1.1 (included in the `lib` folder; the included files are the Windows build)
+- **Libraries:** Gson 2.15.0 (JSON), JUnit 5 via the console launcher 1.14.4 (tests)
+- **Data storage:** plain-text JSON files in the `saves` folder, one per project, read and written with Java file I/O
+- **Tools:** VS Code with the Java extensions, Git and GitHub
+ 
