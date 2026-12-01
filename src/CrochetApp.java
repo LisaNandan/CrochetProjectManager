@@ -28,8 +28,7 @@ import javafx.scene.control.ButtonType;
 
 public class CrochetApp extends Application {
 
-    private static final String SAVES_DIR = "saves";
-
+    private static final String SAVES_DIR = System.getProperty("user.home") + File.separator + "CrochetProjectManager" + File.separator + "saves";
     private ListView<CrochetProject> projectListView;
     private Label projectNameLabel;
     private Label rowNumberLabel;
