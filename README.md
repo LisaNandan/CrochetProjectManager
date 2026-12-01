@@ -38,14 +38,17 @@ The app has a JavaFX screen on top of a small set of Java classes. The screen ne
 
 No code editor required—each release includes a bundled Java + JavaFX runtime.
 
+Windows: 
+1. Go to the [**Releases**](https://github.com/LisaNandan/CrochetProjectManager/releases/tag/v1.0.0) page on the right sidebar of this repository.
+2. Download the `.zip` file.
+3. Open the extracted folder and double-click **`Crochet Project Manager`**.
+
+Linux && macOS
 1. Go to the [**Releases**](https://github.com/LisaNandan/CrochetProjectManager/releases/tag/v1.1.5) page on the right sidebar of this repository.
 2. Download the `.zip` file for your operating system:
-   * **Windows:** `Crochet-Project-Manager-Windows.zip`
    * **macOS (Apple Silicon):** `Crochet-Project-Manager-macOS.zip`
    * **Linux:** `Crochet-Project-Manager-Linux.zip`
 3. Extract the `.zip` file and launch the app:
-   * **Windows:** Open the extracted folder and double-click **`Crochet Project Manager`**.
-     > *Note: Windows 11 **Smart App Control** strictly blocks unsigned apps downloaded from the internet without a "Run anyway" button. If Smart App Control blocks the download on your PC, install [BellSoft Liberica Full JDK 25](https://bell-sw.com) (select **Full JDK** so JavaFX is included) and double-click `app/CrochetProjectManager.jar` inside the extracted folder instead.*
    * **macOS:** Drag **`Crochet Project Manager.app`** into your **Applications** folder, open **Terminal**, and run:
      ```bash
      sudo chmod -R u+rwX /Applications/"Crochet Project Manager.app" && sudo xattr -cr /Applications/"Crochet Project Manager.app"
