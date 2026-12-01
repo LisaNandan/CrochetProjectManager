@@ -67,7 +67,7 @@ No code editor required—each release includes a bundled Java + JavaFX runtime.
 
 ### Option 2: Run from Source (Developers)
 
-1. **Get the code.** Run `git clone https://github.com`, or click **Code → Download ZIP** on GitHub and unzip it. The source files are in `src`, the tests are in `tests`, and Gson, JUnit, and JavaFX are in `lib`.
+1. **Get the code.** Run `git clone https://github.com/LisaNandan/CrochetProjectManager`, or click **Code → Download ZIP** on GitHub and unzip it. The source files are in `src`, the tests are in `tests`, and Gson, JUnit, and JavaFX are in `lib`.
 2. **Install Java 25** from [://oracle.com](https://www.://oracle.com/#java25). Verify your installation with `java -version`.
 3. **Configure JavaFX (if needed).** JavaFX, Gson, and JUnit are already included in the `lib` folder for **Windows**.
    * On **macOS or Linux**, download the JavaFX SDK (version **27.0.1.1**) for your OS from [://gluonhq.com](https://://gluonhq.com/) and replace the JavaFX files in `lib` with the files from your downloaded SDK's `lib` folder.
