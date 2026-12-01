@@ -45,7 +45,7 @@ No code editor required—each release includes a bundled Java + JavaFX runtime.
 
 #### macOS & Linux
 
-1. Go to the [**Releases**](https://github.com/LisaNandan/CrochetProjectManager/releases/tag/v1.1.6) page on the right sidebar of this repository and open the latest release.
+1. Go to the [**Releases**](https://github.com/LisaNandan/CrochetProjectManager/releases/tag/v1.1.7) page on the right sidebar of this repository and open the latest release.
 2. Download the `.zip` file for your operating system:
    * **macOS (Apple Silicon — M1/M2/M3/M4):** `Crochet-Project-Manager-macOS-AppleSilicon.zip`
    * **macOS (Intel):** `Crochet-Project-Manager-macOS-Intel.zip`
