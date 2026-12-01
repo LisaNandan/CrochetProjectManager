@@ -16,12 +16,19 @@ jobs:
         include:
           - os: windows-latest
             platform: win
+            arch: x64
             artifact_name: Crochet-Project-Manager-Windows.zip
           - os: macos-latest
             platform: mac
-            artifact_name: Crochet-Project-Manager-macOS.zip
+            arch: aarch64
+            artifact_name: Crochet-Project-Manager-macOS-AppleSilicon.zip
+          - os: macos-15-intel
+            platform: mac
+            arch: x64
+            artifact_name: Crochet-Project-Manager-macOS-Intel.zip
           - os: ubuntu-latest
             platform: linux
+            arch: x64
             artifact_name: Crochet-Project-Manager-Linux.zip
 
     runs-on: ${{ matrix.os }}
@@ -36,6 +43,7 @@ jobs:
           java-version: '25'
           distribution: 'liberica'
           java-package: 'jdk+fx'
+          architecture: ${{ matrix.arch }}
 
       - name: Compile Java files and create JAR
         shell: bash
@@ -47,7 +55,6 @@ jobs:
           jar --create --file input/CrochetProjectManager.jar --main-class Launcher -C out .
           find lib -name "*.jar" ! -name "javafx*" ! -name "junit*" -exec cp {} input/ \;
 
-      
       - name: Package Windows bundle (Smart App Control compatible)
         if: matrix.platform == 'win'
         shell: pwsh
