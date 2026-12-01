@@ -48,7 +48,8 @@ No Java installation or code editor required—the Java runtime and JavaFX libra
    * **Windows:** Open the extracted folder and double-click **`Crochet Project Manager.exe`**. *(If Windows Defender SmartScreen appears on first launch, click **More info** → **Run anyway**.)*
     * **macOS:** Extract the `.zip`, drag **`Crochet Project Manager.app`** into your **Applications** folder, open **Terminal**, and run:
      ```bash
-     xattr -cr /Applications/"Crochet Project Manager.app"
+     sudo chmod -R u+rwX /Applications/"Crochet Project Manager.app"
+     sudo xattr -cr /Applications/"Crochet Project Manager.app"
      ```
      Then double-click **`Crochet Project Manager.app`** to launch. *(macOS shows a "file is damaged" warning for unsigned apps downloaded from the web; this command clears the download quarantine flag.)*
      * **Linux:** Open the extracted folder and run `./bin/Crochet\ Project\ Manager` in your terminal.
