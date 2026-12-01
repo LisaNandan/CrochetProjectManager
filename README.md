@@ -39,7 +39,7 @@ No code editor required—each release includes a bundled Java + JavaFX runtime.
 
 #### Windows
 
-1. Go to the [**Releases**](https://github.com/LisaNandan/CrochetProjectManager/releases/tag/v1.0.0) page on the right sidebar of this repository and open **`v1.0.0`** (or the latest release).
+1. Go to the [**Releases**](https://github.com/LisaNandan/CrochetProjectManager/releases/tag/v1.0.0) page on the right sidebar of this repository and open **`v1.0.0`**.
 2. Download the Windows `.zip` file and extract it.
 3. Open the extracted folder and double-click **`Crochet Project Manager.exe`**.
 
@@ -77,7 +77,7 @@ No code editor required—each release includes a bundled Java + JavaFX runtime.
      ```
 4. **Run the app in VS Code.**
    1. Install the *Extension Pack for Java* in VS Code, then open the project folder.
-   2. Open `src/Launcher.java` (or `src/CrochetApp.java`) and click **Run** above `main`.
+   2. Open `src/Launcher.java` (or `src/CrochetApp.java`) and click **Run**.
 
 
    
