@@ -39,7 +39,7 @@ jobs:
           java-version: '25'
           distribution: 'temurin'
 
-      - name: Download JavaFX 27.0.1.1 modules from Maven Central
+      - name: Download JavaFX 25.0.1 modules from Maven Central
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path "javafx-sdk/lib"
@@ -47,8 +47,9 @@ jobs:
           $modules = @("javafx-base", "javafx-graphics", "javafx-controls", "javafx-fxml")
           foreach ($mod in $modules) {
             $url = "https://maven.org"
-            Invoke-WebRequest -Uri $url -OutFile "javafx-sdk/lib/$mod-27.0.1.1-$classifier.jar"
+            Invoke-WebRequest -Uri $url -OutFile "javafx-sdk/lib/$mod-25.0.1-$classifier.jar"
           }
+
 
 
 
