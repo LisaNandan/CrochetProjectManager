@@ -39,7 +39,7 @@ The app has a JavaFX screen on top of a small set of Java classes. The screen ne
 
 No Java installation or code editor required—the Java runtime and JavaFX libraries are bundled in each download.
 
-1. Go to the [**Releases**](https://github.com/LisaNandan/CrochetProjectManager/releases/tag/v1.1.4) page on the right sidebar of this repository.
+1. Go to the [**Releases**](https://github.com/LisaNandan/CrochetProjectManager/releases/tag/v1.1.5) page on the right sidebar of this repository.
 2. Download the `.zip` file for your operating system:
    * **Windows:** `Crochet-Project-Manager-Windows.zip`
    * **macOS (Apple Silicon):** `Crochet-Project-Manager-macOS.zip`
