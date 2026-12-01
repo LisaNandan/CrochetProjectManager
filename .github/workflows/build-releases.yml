@@ -16,17 +16,17 @@ jobs:
         include:
           - os: windows-latest
             platform: win
-            javafx_url: https://download.oracle.com/java/27/latest/javafx-27_windows-x64_bin-sdk.zip
+            javafx_url: https://oracle.com
             archive_ext: zip
             artifact_name: Crochet-Project-Manager-Windows.zip
           - os: macos-latest
             platform: mac
-            javafx_url: https://download.oracle.com/java/27/latest/javafx-27_macos-aarch64_bin-sdk.tar.gz
+            javafx_url: https://oracle.com
             archive_ext: tar.gz
             artifact_name: Crochet-Project-Manager-macOS.zip
           - os: ubuntu-latest
             platform: linux
-            javafx_url: https://download.oracle.com/java/27/latest/javafx-27_linux-x64_bin-sdk.tar.gz
+            javafx_url: https://oracle.com
             archive_ext: tar.gz
             artifact_name: Crochet-Project-Manager-Linux.zip
 
@@ -58,15 +58,28 @@ jobs:
         shell: bash
         run: |
           mkdir -p out input
+          find src -type f ! -name "*.java" -exec cp --parents {} out/ \; 2>/dev/null || true
           find src -name "*.java" > sources.txt
           javac --module-path javafx-sdk/lib --add-modules javafx.controls,javafx.fxml -cp "lib/*" -d out @sources.txt
           jar --create --file input/CrochetProjectManager.jar --main-class Launcher -C out .
+          find lib -name "*.jar" ! -name "javafx*" ! -name "junit*" -exec cp {} input/ \;
 
-      - name: Package native app with jpackage
+      - name: Package Windows bundle (Smart App Control compatible)
+        if: matrix.platform == 'win'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "Crochet Project Manager\app"
+          Copy-Item "input\*.jar" "Crochet Project Manager\app\"
+          Copy-Item -Recurse "$env:JAVA_HOME" "Crochet Project Manager\jdk"
+          Copy-Item -Recurse "javafx-sdk" "Crochet Project Manager\javafx-sdk"
+          
+          $batContent = '@echo off' + "`r`n" + 'cd /d "%~dp0"' + "`r`n" + 'start "" "%~dp0jdk\bin\javaw.exe" --module-path "%~dp0javafx-sdk\lib" --add-modules javafx.controls,javafx.fxml --enable-native-access=javafx.graphics -cp "%~dp0app\*" Launcher'
+          Set-Content -Path "Crochet Project Manager\Run Crochet Project Manager.bat" -Value $batContent
+
+      - name: Package native app with jpackage (macOS & Linux)
+        if: matrix.platform != 'win'
         shell: bash
         run: |
-          find lib -name "*.jar" ! -name "javafx*" ! -name "junit*" -exec cp {} input/ \;
-          
           jpackage --input input \
             --name "Crochet Project Manager" \
             --main-jar CrochetProjectManager.jar \
@@ -76,16 +89,11 @@ jobs:
             --java-options "--enable-native-access=javafx.graphics" \
             --type app-image
 
-      - name: Copy native JavaFX libraries (Windows fix)
-        if: matrix.platform == 'win'
-        shell: bash
-        run: |
-          cp javafx-sdk/bin/*.dll "Crochet Project Manager/runtime/bin/"
-      
-      - name: Ad-hoc sign macOS app bundle
+      - name: Fix permissions and sign macOS app
         if: matrix.platform == 'mac'
         shell: bash
         run: |
+          chmod -R u+rwX "Crochet Project Manager.app"
           codesign --force --deep --sign - "Crochet Project Manager.app"
 
       - name: Zip packaged application (macOS & Linux)
