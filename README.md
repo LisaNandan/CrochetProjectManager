@@ -32,7 +32,6 @@ The app has a JavaFX screen on top of a small set of Java classes. The screen ne
 - **Tools:** VS Code with the Java extensions, Git and GitHub
   
 ## Setup
-## Setup
 
 ### Option 1: Download & Run (Windows, macOS & Linux)
 
