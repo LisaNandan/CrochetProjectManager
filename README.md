@@ -56,7 +56,7 @@ Then double-click Crochet Project Manager.app in your **Applications** folder to
 
 ### Option 2: Run from Source
 
-1. Install **VS Code** if necessary.
+1. Install **[VS Code](https://code.visualstudio.com/download)** if necessary.
 2. **Get the code.** Run `git clone https://github.com/LisaNandan/CrochetProjectManager`. Click **Code → Download ZIP** on GitHub and unzip it. The source files are in `src`, the tests are in `tests`, and Gson, JUnit and JavaFX are in `lib`.
 3. **Install Java 25** from [Oracle](https://www.://oracle.com/#java25). Verify the installation by running `java -version`.
 4. **Configure JavaFX** (if needed). JavaFX, Gson and JUnit are already included in the `lib` folder for Windows.
