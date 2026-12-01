@@ -16,15 +16,12 @@ jobs:
         include:
           - os: windows-latest
             platform: win
-            jfx_classifier: win
             artifact_name: Crochet-Project-Manager-Windows.zip
           - os: macos-latest
             platform: mac
-            jfx_classifier: mac-aarch64
             artifact_name: Crochet-Project-Manager-macOS.zip
           - os: ubuntu-latest
             platform: linux
-            jfx_classifier: linux
             artifact_name: Crochet-Project-Manager-Linux.zip
 
     runs-on: ${{ matrix.os }}
@@ -33,25 +30,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up JDK 25
+      - name: Set up Liberica Full JDK 25 (Includes JavaFX)
         uses: actions/setup-java@v4
         with:
           java-version: '25'
-          distribution: 'temurin'
-
-      - name: Download JavaFX 25.0.1 modules from Maven Central
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force -Path "javafx-sdk/lib"
-          $classifier = "${{ matrix.jfx_classifier }}".Trim()
-          $modules = @("javafx-base", "javafx-graphics", "javafx-controls", "javafx-fxml")
-          foreach ($mod in $modules) {
-            $url = "https://maven.org"
-            Invoke-WebRequest -Uri $url -OutFile "javafx-sdk/lib/$mod-25.0.1-$classifier.jar"
-          }
-
-
-
+          distribution: 'liberica'
+          java-package: 'jdk+fx'
 
       - name: Compile Java files and create JAR
         shell: bash
@@ -59,7 +43,7 @@ jobs:
           mkdir -p out input
           find src -type f ! -name "*.java" -exec cp --parents {} out/ \; 2>/dev/null || true
           find src -name "*.java" > sources.txt
-          javac --module-path javafx-sdk/lib --add-modules javafx.controls,javafx.fxml -cp "lib/*" -d out @sources.txt
+          javac -cp "lib/*" -d out @sources.txt
           jar --create --file input/CrochetProjectManager.jar --main-class Launcher -C out .
           find lib -name "*.jar" ! -name "javafx*" ! -name "junit*" -exec cp {} input/ \;
 
@@ -70,9 +54,8 @@ jobs:
           New-Item -ItemType Directory -Force -Path "Crochet Project Manager\app"
           Copy-Item "input\*.jar" "Crochet Project Manager\app\"
           Copy-Item -Recurse "$env:JAVA_HOME" "Crochet Project Manager\jdk"
-          Copy-Item -Recurse "javafx-sdk" "Crochet Project Manager\javafx-sdk"
           
-          $batContent = '@echo off' + "`r`n" + 'cd /d "%~dp0"' + "`r`n" + 'start "" "%~dp0jdk\bin\javaw.exe" --module-path "%~dp0javafx-sdk\lib" --add-modules javafx.controls,javafx.fxml --enable-native-access=javafx.graphics -cp "%~dp0app\*" Launcher'
+          $batContent = '@echo off' + "`r`n" + 'cd /d "%~dp0"' + "`r`n" + 'start "" "%~dp0jdk\bin\javaw.exe" --enable-native-access=javafx.graphics -cp "%~dp0app\*" Launcher'
           Set-Content -Path "Crochet Project Manager\Run Crochet Project Manager.bat" -Value $batContent
 
       - name: Package native app with jpackage (macOS & Linux)
@@ -83,8 +66,6 @@ jobs:
             --name "Crochet Project Manager" \
             --main-jar CrochetProjectManager.jar \
             --main-class Launcher \
-            --module-path javafx-sdk/lib \
-            --add-modules javafx.controls,javafx.fxml \
             --java-options "--enable-native-access=javafx.graphics" \
             --type app-image
 
