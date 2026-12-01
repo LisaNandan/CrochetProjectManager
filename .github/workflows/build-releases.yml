@@ -40,14 +40,16 @@ jobs:
           distribution: 'temurin'
 
       - name: Download JavaFX 27.0.1.1 modules from Maven Central
-        shell: bash
+        shell: pwsh
         run: |
-          mkdir -p javafx-sdk/lib
-          CLASSIFIER=$(echo "${{ matrix.jfx_classifier }}" | tr -d '\r')
-          for MOD in javafx-base javafx-graphics javafx-controls javafx-fxml; do
-            URL=$(echo "https://maven.org{MOD}/27.0.1.1/${MOD}-27.0.1.1-${CLASSIFIER}.jar" | tr -d '\r')
-            curl -fL "$URL" -o "javafx-sdk/lib/${MOD}-27.0.1.1-${CLASSIFIER}.jar"
-          done
+          New-Item -ItemType Directory -Force -Path "javafx-sdk/lib"
+          $classifier = "${{ matrix.jfx_classifier }}".Trim()
+          $modules = @("javafx-base", "javafx-graphics", "javafx-controls", "javafx-fxml")
+          foreach ($mod in $modules) {
+            $url = "https://maven.org"
+            Invoke-WebRequest -Uri $url -OutFile "javafx-sdk/lib/$mod-27.0.1.1-$classifier.jar"
+          }
+
 
 
       - name: Compile Java files and create JAR
